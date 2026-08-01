@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRAL // VISUAL CARNAGE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #030206;
+            --accent-red: #ff003c;
+            --accent-red-glow: rgba(255, 0, 60, 0.7);
+            --cyan-neon: #00f0ff;
+            --cyan-glow: rgba(0, 240, 255, 0.5);
+            --card-bg: rgba(8, 8, 14, 0.9);
+            --text-main: #ffffff;
+            --text-dim: #70758a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Chakra Petch', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Video */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -3;
+            opacity: 0.3;
+            pointer-events: none;
+            filter: contrast(120%) saturate(130%);
+        }
+
+        /* Animated Grid Motion Graphic */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 60, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 18s linear infinite;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        /* CRT Scanlines Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+            background-size: 100% 3px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Hero Header */
+        header {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent-red);
+            filter: blur(180px);
+            opacity: 0.35;
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.25; transform: scale(0.95); }
+            100% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        .glitch-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 9vw, 7.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 0.95;
+            color: #fff;
+            text-shadow: 
+                0 0 20px var(--accent-red-glow),
+                -3px -3px 0px var(--cyan-neon),
+                3px 3px 0px var(--accent-red);
+            margin-bottom: 25px;
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-size: 1.15rem;
+            max-width: 600px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        /* Container Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 20px 100px 20px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: "//";
+            color: var(--cyan-neon);
+            text-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* Scroll Motion Graphics Reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px) scale(0.96);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Card Component */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--cyan-neon);
+            padding: 20px;
+            border-radius: 6px;
+            backdrop-filter: blur(15px);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: var(--accent-red);
+            border-left: 3px solid var(--accent-red);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 30px var(--accent-red-glow);
+        }
+
+        /* 1:1 Aspect Ratio Square Video Wrapper */
+        .video-wrapper.square {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            background: #000;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Footer & Contact Buttons */
+        footer {
+            background: #020204;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px var(--accent-red-glow);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: transparent;
+            color: var(--cyan-neon);
+            padding: 18px 36px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid var(--cyan-neon);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+            border-color: var(--accent-red);
+            box-shadow: 0 0 30px var(--accent-red-glow);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Ambient Track Connected Directly to bgm.m4a -->
+    <audio id="bgm-audio" loop preload="auto">
+        <source src="bgm.m4a" type="audio/mp4">
+    </audio>
+
+    <!-- Background Video Motion Loop -->
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="bg.webm" type="video/webm">
+    </video>
+
+    <!-- Header -->
+    <header class="scroll-reveal">
+        <h1 class="glitch-title">Visual Carnage</h1>
+        <p>High-Octane Edits &bull; Drift Phonk &bull; Anime Motion</p>
+    </header>
+
+    <!-- Content Grid -->
+    <main class="container">
+        <h2 class="section-title scroll-reveal">Featured Edits</h2>
+        <div class="grid">
+            
+            <!-- Project 01 Card -->
+            <div class="card scroll-reveal">
+                <div class="video-wrapper square">
+                    <video controls playsinline preload="metadata" class="edit-video">
+                        <source src="edit1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3>Project 01 // Anime Edit</h3>
+                <p>Fast-paced sync cuts, heavy bass impacts, and customized neon color grades.</p>
+            </div>
+
+            <!-- Project 02 Card -->
+            <div class="card scroll-reveal">
+                <div class="video-wrapper square">
+                    <video controls playsinline preload="metadata" class="edit-video">
+                        <source src="edit2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <h3>Project 02 // Funk Edit</h3>
+                <p>1:1 ratio velocity edits with aggressive bass sync and stylized transitions.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="scroll-reveal">
+        <h2>Initiate Contact</h2>
+        <p style="color: var(--text-dim);">Ready to give your track high-voltage visuals?</p>
+        
+        <div class="btn-group">
+            <button class="btn" onclick="copyEmail()">Email: stephen2op123@gmail.com</button>
+            <button class="btn" onclick="copyDiscord()">Discord: astral</button>
+        </div>
+    </footer>
+
+    <!-- Simplified JavaScript -->
+    <script>
+        /* --- BACKGROUND AUDIO HANDLER --- */
+        const bgm = document.getElementById("bgm-audio");
+        bgm.volume = 0.35; // Volume at 35%
+
+        let bgmStarted = false;
+
+        function startBGM() {
+            if (!bgmStarted) {
+                bgm.play().then(() => {
+                    bgmStarted = true;
+                }).catch(() => {});
+            }
+        }
+
+        // Web browsers block auto-playing audio with sound. 
+        // This line triggers bgm.m4a on the user's first click or scroll.
+        window.addEventListener('click', startBGM, { once: true });
+        window.addEventListener('scroll', startBGM, { once: true });
+
+        // Auto-pause background music when a video edit plays, resume when paused
+        document.querySelectorAll('.edit-video').forEach(video => {
+            video.addEventListener('play', () => bgm.pause());
+            video.addEventListener('pause', () => { if (bgmStarted) bgm.play(); });
+            video.addEventListener('ended', () => { if (bgmStarted) bgm.play(); });
+        });
+
+        /* --- BUTTON CLIPBOARD ACTIONS --- */
+        function copyEmail() {
+            const email = "stephen2op123@gmail.com";
+            navigator.clipboard.writeText(email);
+            alert("Email copied to clipboard: " + email);
+            window.location.href = "mailto:" + email;
+        }
+
+        function copyDiscord() {
+            navigator.clipboard.writeText("astral");
+            alert("Discord ID copied: astral");
+        }
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
